@@ -27,8 +27,13 @@
 
 <main id="top">
 
-  <div class="hero" style="background-image:url('img/hero.jpg')">
-    <div class="wrap">
+  <div class="hero">
+    <picture class="hero-img">
+      <source media="(max-width: 1179px)" srcset="img/hero-mobile.jpg">
+      <img src="img/hero.jpg" alt="Kinderprinzenpaar Marie I. und Moritz I. sowie Prinzenpaar Victoria II. und Christopher I. mit Krone, Umhang und Zepter">
+    </picture>
+    <canvas class="confetti" aria-hidden="true"></canvas>
+    <div class="wrap hero-text">
       <p class="kicker">Bussi Bussi, lei lei!</p>
       <h1>Faschingsgilde Kötschach-Mauthen</h1>
       <div class="actions">
@@ -72,7 +77,7 @@
       <p class="eyebrow">Fasching 2027</p>
       <h2>Unsere Prinzenpaare</h2>
       <figure class="royals-photo">
-        <img src="img/prinzenpaare-2027.webp" width="892" height="728" loading="lazy"
+        <img src="img/prinzenpaare-2027.jpg" width="1400" height="787" loading="lazy"
              alt="Kinderprinzenpaar Marie I. und Moritz I. sowie Prinzenpaar Victoria II. und Christopher I. mit Krone, Umhang und Zepter">
         <figcaption>Unsere Tollitäten für den Fasching 2027: Kinderprinzenpaar Marie I. &amp; Moritz I. (links) und Prinzenpaar Victoria II. &amp; Christopher I. (rechts).</figcaption>
       </figure>
@@ -151,6 +156,83 @@
     addEventListener('scroll', function () {
       if (!user && Date.now() - start < 6000 && scrollY > 0) scrollTo(0, 0);
     });
+  })();
+</script>
+<script>
+  // Konfetti-Regen im Hauptbild
+  (function () {
+    var canvas = document.querySelector('.hero .confetti');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var hero = canvas.parentElement;
+    var colors = ['#c8102e', '#f5c400', '#ffffff', '#1e6fd9', '#2bb673', '#ff5fa2', '#ff8a00'];
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pieces = [], w = 0, h = 0, dpr = 1, running = false, visible = true;
+
+    function piece(top) {
+      return {
+        x: Math.random() * w,
+        y: top ? -20 - Math.random() * h : Math.random() * h,
+        s: 8 + Math.random() * 9,
+        c: colors[(Math.random() * colors.length) | 0],
+        round: Math.random() < 0.3,
+        vy: 0.6 + Math.random() * 1.4,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.01 + Math.random() * 0.03,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.12
+      };
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(60, Math.min(200, Math.round(w / 7)));
+      pieces = [];
+      for (var i = 0; i < n; i++) pieces.push(piece(false));
+      if (still) draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        ctx.save();
+        ctx.translate(p.x + Math.sin(p.sway) * 12, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2.4, 0, Math.PI * 2); ctx.fill(); }
+        else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2 * Math.abs(Math.cos(p.rot * 2)) + 1.5);
+        ctx.restore();
+      }
+    }
+
+    function step() {
+      if (!running) return;
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        p.y += p.vy; p.sway += p.swaySpeed; p.rot += p.vr;
+        if (p.y > h + 20) pieces[i] = piece(true);
+      }
+      draw();
+      requestAnimationFrame(step);
+    }
+
+    function update() {
+      var should = !still && visible && !document.hidden;
+      if (should && !running) { running = true; requestAnimationFrame(step); }
+      if (!should) running = false;
+    }
+
+    resize();
+    addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', update);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; update(); }).observe(hero);
+    }
+    update();
   })();
 </script>
 </body>

@@ -70,16 +70,13 @@ a { color: var(--red); }
 .hero h1 { font-size: clamp(32px, 6vw, 60px); line-height: 1.05; margin: 0 0 24px; max-width: 14ch; }
 .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* Breite Bildschirme: Bild füllt den Bereich, Text links auf dem unscharfen Teil */
-@media (min-width: 1180px) {
-  .hero { min-height: 88vh; display: flex; align-items: flex-end; }
-  .hero-img img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 47% center; }
-  .hero::before {
-    content: ""; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,.15) 45%, rgba(0,0,0,0) 60%);
-  }
-  .hero-text { width: 100%; max-width: none; margin: 0; padding: 0 5vw 72px; }
-  .hero h1 { max-width: 11ch; }
+/* Breitere Bildschirme: Titel links, Buttons rechts in einer Zeile */
+@media (min-width: 900px) {
+  .hero-text { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-top: 40px; padding-bottom: 48px; }
+  .hero h1 { max-width: none; margin-bottom: 0; font-size: clamp(36px, 4vw, 52px); }
+  .hero .actions { flex-shrink: 0; }
+  /* Bild nicht höher als der Bildschirm erlaubt, oben/unten etwas Himmel bzw. Asphalt abschneiden */
+  .hero-img img { max-height: max(calc(100vh - 260px), 42vw); object-fit: cover; object-position: 50% 25%; }
 }
 
 /* Sections */

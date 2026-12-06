@@ -64,7 +64,7 @@ a { color: var(--red); }
 /* Hero */
 .hero {
   position: relative; color: #fff;
-  min-height: 72vh; display: flex; align-items: flex-end;
+  min-height: 88vh; display: flex; align-items: flex-end;
   background: #222 center / cover no-repeat;
 }
 .hero::before {
@@ -99,8 +99,8 @@ h3 { font-size: 20px; margin: 0 0 6px; }
 }
 
 /* Prinzenpaar / Vorstand */
-.royals-photo { margin: 28px 0 24px; }
-.royals-photo img { width: 100%; height: auto; border-radius: 10px; }
+.royals-photo { margin: 28px 0 24px; text-align: center; }
+.royals-photo img { width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
 .royals-photo figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }

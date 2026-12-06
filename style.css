@@ -73,7 +73,7 @@ a { color: var(--red); }
 /* Breite Bildschirme: Bild füllt den Bereich, Text links auf dem unscharfen Teil */
 @media (min-width: 1180px) {
   .hero { min-height: 88vh; display: flex; align-items: flex-end; }
-  .hero-img img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 55% center; }
+  .hero-img img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 47% center; }
   .hero::before {
     content: ""; position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,.15) 45%, rgba(0,0,0,0) 60%);
